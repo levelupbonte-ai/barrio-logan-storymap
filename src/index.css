@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --bg-paper: #FAF7F2;
+    --bg-card: #FFFFFF;
+    --bg-warm-tint: #F3EDE2;
+    --ink-primary: #2B2420;
+    --ink-muted: #5E524B;
+    --terracotta: #8C2D19;
+    --ochre: #D9822B;
+    --sage: #3D5A45;
+    --slate-zone: #4A5568;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+  }
+
+  h1, h2, h3, .font-serif-editorial {
+    font-family: 'Fraunces', Georgia, Cambria, 'Times New Roman', serif;
+  }
+
+  .font-mono-carto {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Custom Leaflet overrides for editorial cartographic aesthetic */
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #EFECE6;
+}
+
+.map-editorial-light .leaflet-tile-pane {
+  filter: grayscale(0.75) sepia(0.14) brightness(1.04) contrast(0.95);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  border: 1px solid rgba(43, 36, 32, 0.12);
+  box-shadow: 0 12px 28px -6px rgba(43, 36, 32, 0.18);
+  padding: 2px;
+  background-color: #FAF7F2;
+  color: #2B2420;
+}
+
+.leaflet-popup-tip {
+  background-color: #FAF7F2;
+}
+
+.custom-map-pin {
+  background: transparent;
+  border: none;
+}
+
+/* Subtle topographic dot-grid pattern for editorial section backgrounds */
+.topo-grid-bg {
+  background-image: radial-gradient(rgba(43, 36, 32, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Print / PDF Export Styles */
+@media print {
+  @page {
+    margin: 0.55in;
+    size: letter;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #1F1916 !important;
+    font-size: 10.5pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-block {
+    display: block !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-map-frame {
+    height: 360px !important;
+  }
+}
